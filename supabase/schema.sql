@@ -12,7 +12,7 @@ create table if not exists public.settings (
 );
 insert into public.settings (key, value) values
   ('allowed_domains', '["my.aci.k12.tr", "aci.k12.tr"]'),  -- students, staff
-  ('admins',          '["eel@my.aci.k12.tr"]'),            -- club admins (lowercase)
+  ('admins',          '["eel28@my.aci.k12.tr"]'),            -- club admins (lowercase)
   ('require_hd',      'true'),   -- only accept school-managed Google accounts
   ('start_credits',   '3')       -- free credits for every new account
 on conflict (key) do nothing;

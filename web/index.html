@@ -59,6 +59,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-u
 .pill{background:var(--panel);box-shadow:var(--shadow);border-radius:999px;min-height:44px;padding:0 16px;display:flex;align-items:center;font:500 14px Rubik,system-ui,sans-serif;color:var(--ink);border:0;white-space:nowrap}
 button.pill{cursor:pointer}
 .cred{background:var(--gold);color:#1a1300;font-weight:700}
+#langbtn{gap:4px;padding:0 14px}
+#langbtn span{opacity:.5}
+#langbtn span.on{opacity:1;font-weight:800}
+#langbtn .lsep{opacity:.3}
 #signin{background:var(--gold);color:#1a1300;font-weight:700;font-size:15px}
 #status{top:70px;left:50%;transform:translateX(-50%);padding:6px 14px;font-size:14px;color:var(--mute);border-radius:999px;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
 #status b{color:var(--ink)}
@@ -142,7 +146,21 @@ td:first-child{overflow-wrap:anywhere}
 #plans .codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bg);border:2px dashed var(--blue2);border-radius:14px;padding:12px 14px}
 #plans .codebox b{display:block;font-size:28px;font-weight:800;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace}
 #plans .codebox .b{margin:0}
-.steps{margin:12px 0 14px;padding-left:22px;font-size:14px;display:grid;gap:4px}
+.fzguide{margin:12px 0 14px;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;background:light-dark(#fffbea,#2a2310)}
+.fzhead{font-weight:800;margin-bottom:8px;color:light-dark(#7a5300,#ffd76a)}
+.fzrow{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
+.fzrow.muted{opacity:.65}
+.fznum{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a1300;font-weight:800;display:grid;place-items:center;font-size:13px}
+.fzbox{margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--mute);background:var(--panel)}
+.fzcode{display:inline-block;margin-left:8px;color:var(--ink);font-weight:800;font-family:ui-monospace,Menlo,monospace;background:var(--gold);color:#1a1300;border-radius:6px;padding:1px 6px}
+.fzcheck{display:inline-grid;place-items:center;width:18px;height:18px;border:2px solid var(--mute);border-radius:4px;margin-right:6px;font-size:12px;color:transparent;vertical-align:-3px}
+.fzcheck.on{background:#1ab394;border-color:#1ab394;color:#fff}
+.fztag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.fztag.must{background:#d63a3a;color:#fff}.fztag.rec{background:var(--gold);color:#1a1300}.fztag.opt{background:var(--line);color:var(--ink)}
+.gocheck{flex-wrap:nowrap;font-weight:400;margin:8px 0;font-size:15px}
+.gocheck input{width:22px;height:22px;flex:none}
+a.gobtn{display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 18px;border-radius:10px;background:var(--gold);color:#1a1300;font:700 16px Rubik,system-ui,sans-serif;margin:0}
+a.gobtn.disabled{background:var(--line);color:var(--mute);pointer-events:none}
 .plan .type{font-size:13px}
 #plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .plan{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;position:relative}
@@ -185,18 +203,18 @@ body:not(.guest) .guest-only{display:none!important}
   <div class="card">
     <h1 id="ltitle">ACI <span style="color:var(--gold)">Place</span></h1>
     <p id="lwhy"></p>
-    <p class="small">A shared pixel canvas. Every pixel is a donation to Make-A-Wish Türkiye.</p>
+    <p class="small" data-i18n="l_tag">A shared pixel canvas. Every pixel is a donation to Make-A-Wish Türkiye.</p>
     <div id="lstep1">
       <button type="button" class="b gbtn" id="gbtn">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.1c-.4-1.3-.7-2.7-.7-4.1s.3-2.8.7-4.1v-5.7H4.4C2.9 17.2 2 20.5 2 24s.9 6.8 2.4 9.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 7 4.4 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg>
-        Sign in with Google
+        <span data-i18n="l_google">Sign in with Google</span>
       </button>
-      <p class="small" style="margin:10px 0 0">Use your ACI school Google account (@my.aci.k12.tr or @aci.k12.tr).</p>
+      <p class="small" style="margin:10px 0 0" data-i18n="l_use">Use your ACI school Google account (@my.aci.k12.tr or @aci.k12.tr).</p>
     </div>
     <div class="msg" id="lmsg" role="status"></div>
-    <p class="small">Only school Google accounts (<b id="dom1"></b>) can paint. Everyone else can still watch.</p>
-    <button class="b alt" id="lclose" style="width:100%">Keep watching without signing in</button>
-    <p class="small" style="margin-bottom:0">Trouble signing in? Email makeawishaci@gmail.com</p>
+    <p class="small"><span data-i18n="l_only1">Only school Google accounts</span> (<b id="dom1"></b>) <span data-i18n="l_only2">can paint. Everyone else can still watch.</span></p>
+    <button class="b alt" id="lclose" style="width:100%" data-i18n="l_close">Keep watching without signing in</button>
+    <p class="small" style="margin-bottom:0" data-i18n="l_trouble">Trouble signing in? Email makeawishaci@gmail.com</p>
     
   </div>
 </section>
@@ -209,83 +227,93 @@ body:not(.guest) .guest-only{display:none!important}
 
 <div class="float" id="brand">
   <h1>ACI <span>Place</span></h1>
-  <p class="small">for Make-A-Wish Türkiye · <b id="raised2">0</b> TL raised · <a href="#" id="rulelink2">Rules</a></p>
+  <p class="small"><span data-i18n="b_for">for Make-A-Wish Türkiye</span> · <b id="raised2">0</b> <span data-i18n="b_raised">TL raised</span> · <a href="#" id="rulelink2" data-i18n="rules">Rules</a></p>
 </div>
 
 <div class="float" id="top">
-  <nav class="views hidden" id="nav"><a href="#" id="navc" role="button">Canvas</a><a href="#admin" id="nava" role="button">Admin</a></nav>
+  <nav class="views hidden" id="nav"><a href="#" id="navc" role="button" data-i18n="canvas">Canvas</a><a href="#admin" id="nava" role="button" data-i18n="admin">Admin</a></nav>
   <button class="pill signed-only" id="who" aria-expanded="false" aria-controls="acct"></button>
   <button class="pill cred signed-only" id="credbtn" aria-haspopup="dialog"><span id="cred">0</span>&nbsp;credits</button>
-  <button class="pill signed-only" id="out">Log out</button>
-  <button class="pill" id="helpbtn" aria-haspopup="dialog">Help</button>
-  <button class="pill guest-only" id="signin">Sign in to paint</button>
+  <button class="pill signed-only" id="out" data-i18n="logout">Log out</button>
+  <button class="pill" id="langbtn"><span id="lang-en">EN</span><span class="lsep">|</span><span id="lang-tr">TR</span></button>
+  <button class="pill" id="helpbtn" aria-haspopup="dialog" data-i18n="help">Help</button>
+  <button class="pill guest-only" id="signin" data-i18n="signin">Sign in to paint</button>
 </div>
-<div class="float hidden" id="abar">Admin view</div>
+<div class="float hidden" id="abar" data-i18n="abar">Admin view</div>
 
 <div class="float" id="status" role="status">(100, 100)</div>
 
 <div class="float card signed-only hidden" id="acct">
-  <h2>Your account</h2>
-  <div class="row" style="justify-content:space-between;margin-bottom:6px"><span>Donation code <b id="acode" style="font-family:ui-monospace,Menlo,monospace;font-size:18px"></b></span><button class="b alt" id="acopy" data-label="Copy" style="margin:0;min-height:36px">Copy</button></div>
-  <div class="small">Paste this code into the message box when you donate on Fonzip, and tick “Mesajım Gözüksün” (show my message). If you forgot, link the email you donated with below.</div>
-  <label for="demail">Donation email</label>
+  <h2 data-i18n="a_title">Your account</h2>
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><span><span data-i18n="a_code">Donation code</span> <b id="acode" style="font-family:ui-monospace,Menlo,monospace;font-size:18px"></b></span><button class="b alt" id="acopy" data-label="Copy" data-i18n-label="copy" data-i18n="copy" style="margin:0;min-height:36px">Copy</button></div>
+  <div class="small" data-i18n="a_howto">When you donate on Fonzip: <b>paste this code into the message box</b>, and tick <b>“Mesajım Gözüksün”</b> (required) and <b>“Bağış Miktarım Gözüksün”</b>. Without these, the site can't give you credits. Your name can stay hidden.</div>
+  <label for="demail" data-i18n="a_demail">Donation email</label>
   <input id="demail" type="email" placeholder="you@gmail.com">
-  <button class="b" id="dsave">Link email</button>
+  <button class="b" id="dsave" data-i18n="a_link">Link email</button>
   <div class="msg" id="dmsg" role="status"></div>
-  <a class="small" href="https://fonzip.com/birdilektut/kampanya/i-zmir-amerikan-koleji---hayalimi-paylas" target="_blank" rel="noopener">Donate on the ACI Hayalimi Paylaş page ↗</a>
-  <p class="small" style="margin-bottom:0">Every pixel costs 1 credit, including painting over someone else's. <a href="#" id="rulelink">Site rules</a> · <a href="#" class="openhelp">Help</a></p>
-  <button class="b alt" id="out2" style="width:100%">Log out</button>
-  <p class="small" style="margin-bottom:0">Test version 1. Questions: makeawishaci@gmail.com</p>
+  <a class="small" href="https://fonzip.com/birdilektut/kampanya/i-zmir-amerikan-koleji---hayalimi-paylas" target="_blank" rel="noopener" data-i18n="a_donate">Donate on the ACI Hayalimi Paylaş page ↗</a>
+  <p class="small" style="margin-bottom:0"><span data-i18n="a_cost">Every pixel costs 1 credit, including painting over someone else's.</span> <a href="#" id="rulelink" data-i18n="site_rules">Site rules</a> · <a href="#" class="openhelp" data-i18n="help">Help</a></p>
+  <button class="b alt" id="out2" style="width:100%" data-i18n="logout">Log out</button>
+  <p class="small" style="margin-bottom:0" data-i18n="a_ver">Test version 1. Questions: makeawishaci@gmail.com</p>
 </div>
 
 <section id="help" class="hidden" role="dialog" aria-modal="true" aria-labelledby="htitle">
   <div class="card">
-    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="htitle" style="margin:0;font-size:24px">Help</h2><button class="pbtn x" id="hclose" aria-label="Close" style="width:44px;height:44px;font-size:18px">✕</button></div>
-    <details><summary>How do I paint?</summary><p>Click a pixel to move the selector onto it. Click it again, or press <b>Place pixel</b>, pick a colour and press ✓. Each pixel costs 1 credit, and every new account starts with 3.</p></details>
-    <details><summary>How do I get more credits?</summary><p>Press <b>Get credits</b> and copy your donation code. Donate on the club's Fonzip page, paste the code into the message box and tick “Mesajım Gözüksün” (show my message). The credits are added to your account once the donation is confirmed.</p></details>
-    <details><summary>My credits didn't arrive.</summary><p>Check that your code was in the message and that the message was set to show. If it still hasn't arrived, email us with your Fonzip receipt and your donation code, and we'll add the credits by hand.</p></details>
-    <details><summary>Someone drew something inappropriate.</summary><p>Press <b>Report an area</b> and drag a box around it. Club admins review reports, and an area is hidden automatically after 3 different people report it.</p></details>
-    <details><summary>How do I move around the canvas?</summary><p>Drag to move. Scroll, pinch, or use + and − to zoom. The lock button freezes the view so you can click pixels without the canvas moving.</p></details>
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="htitle" style="margin:0;font-size:24px" data-i18n="help">Help</h2><button class="pbtn x" id="hclose" aria-label="Close" style="width:44px;height:44px;font-size:18px">✕</button></div>
+    <details><summary data-i18n="h_q1">How do I paint?</summary><p data-i18n="h_a1">Click a pixel to move the selector onto it. Click it again, or press <b>Place pixel</b>, pick a colour and press ✓. The palette stays open, so you can keep going: click the next pixel and press ✓ again (or press Enter, or click the same pixel twice). Press ✕ when you're done. Each pixel costs 1 credit, and every new account starts with 3.</p></details>
+    <details><summary data-i18n="h_q2">How do I get more credits?</summary><p data-i18n="h_a2">Press <b>Get credits</b> and copy your donation code. Donate on the club's Fonzip page, paste the code into the message box and tick <b>“Mesajım Gözüksün”</b> (show my message) and <b>“Bağış Miktarım Gözüksün”</b> (show my amount). Your name can stay hidden. The site checks the campaign page every minute and adds your credits by itself.</p></details>
+    <details><summary data-i18n="h_q3">My credits didn't arrive.</summary><p data-i18n="h_a3">Check that your code was in the message and that the message was set to show. If it still hasn't arrived, email us with your Fonzip receipt and your donation code, and we'll add the credits by hand.</p></details>
+    <details><summary data-i18n="h_q4">Someone drew something inappropriate.</summary><p data-i18n="h_a4">Press <b>Report an area</b> and drag a box around it. Club admins review reports, and an area is hidden automatically after 3 different people report it.</p></details>
+    <details><summary data-i18n="h_q5">How do I move around the canvas?</summary><p data-i18n="h_a5">Drag to move. Scroll, pinch, or use + and − to zoom. The lock button freezes the view so you can click pixels without the canvas moving.</p></details>
     <div class="contact">
-      <div><span class="small">Contact the ACI Make-A-Wish club</span><b>makeawishaci@gmail.com</b></div>
-      <div class="row"><a class="b" id="hmail" href="mailto:makeawishaci@gmail.com?subject=ACI%20Place%20help">Email us</a><button class="b alt" id="hcopy" data-label="Copy address">Copy address</button></div>
+      <div><span class="small" data-i18n="h_contact">Contact the ACI Make-A-Wish club</span><b>makeawishaci@gmail.com</b></div>
+      <div class="row"><a class="b" id="hmail" href="mailto:makeawishaci@gmail.com?subject=ACI%20Place%20help" data-i18n="h_email">Email us</a><button class="b alt" id="hcopy" data-label="Copy address" data-i18n-label="h_copy" data-i18n="h_copy">Copy address</button></div>
     </div>
   </div>
 </section>
 <section id="rules" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rtitle">
   <div class="card">
-    <h2 id="rtitle" style="margin:0;font-size:24px">ACI Place rules</h2>
+    <h2 id="rtitle" style="margin:0;font-size:24px" data-i18n="r_title">ACI Place rules</h2>
     <p class="small" id="rwhy" style="margin:6px 0 12px">Please read the following rules before taking part.</p>
     <ol class="rlist">
-      <li><b>Appropriate content.</b> All content placed on the canvas must be suitable for a school environment. Sexual, violent, hateful, discriminatory or otherwise offensive images, text and symbols are prohibited.</li>
-      <li><b>Respect for others.</b> Users may not post personal information about any individual, including names, likenesses or contact details, or any content intended to harass, mock or bully another person.</li>
-      <li><b>Account use.</b> Each account is for the personal use of its owner only. Accounts may not be shared, and users may not place pixels on behalf of another person's account.</li>
-      <li><b>Donations and credits.</b> All donations are voluntary and are made directly to Make-A-Wish Türkiye (Bir Dilek Tut Derneği). Credits have no monetary value, cannot be transferred, and are not refundable through this site.</li>
+      <li data-i18n="r1"><b>Appropriate content.</b> All content placed on the canvas must be suitable for a school environment. Sexual, violent, hateful, discriminatory or otherwise offensive images, text and symbols are prohibited.</li>
+      <li data-i18n="r2"><b>Respect for others.</b> Users may not post personal information about any individual, including names, likenesses or contact details, or any content intended to harass, mock or bully another person.</li>
+      <li data-i18n="r3"><b>Account use.</b> Each account is for the personal use of its owner only. Accounts may not be shared, and users may not place pixels on behalf of another person's account.</li>
+      <li data-i18n="r4"><b>Donations and credits.</b> All donations are voluntary and are made directly to Make-A-Wish Türkiye (Bir Dilek Tut Derneği). Credits have no monetary value, cannot be transferred, and are not refundable through this site.</li>
     </ol>
-    <p class="small" style="margin:10px 0 0">Club administrators reserve the right to remove content, reverse a user's pixels and suspend accounts that breach these rules. Serious breaches will be reported to the school administration. Questions: makeawishaci@gmail.com</p>
+    <p class="small" style="margin:10px 0 0" data-i18n="r_foot">Club administrators reserve the right to remove content, reverse a user's pixels and suspend accounts that breach these rules. Serious breaches will be reported to the school administration. Questions: makeawishaci@gmail.com</p>
     <div id="ragree">
-      <label class="row" style="font-weight:500;flex-wrap:nowrap;margin-top:14px"><input type="checkbox" id="rcheck" style="width:22px;height:22px;flex:none"> I have read and agree to the ACI Place rules</label>
-      <div class="row" style="margin-top:12px"><button class="b" id="raccept" disabled>Start painting</button><button class="b alt" id="rdecline">Not now, just watch</button></div>
+      <label class="row" style="font-weight:500;flex-wrap:nowrap;margin-top:14px"><input type="checkbox" id="rcheck" style="width:22px;height:22px;flex:none"> <span data-i18n="r_agree">I have read and agree to the ACI Place rules</span></label>
+      <div class="row" style="margin-top:12px"><button class="b" id="raccept" disabled data-i18n="r_start">Start painting</button><button class="b alt" id="rdecline" data-i18n="r_decline">Not now, just watch</button></div>
     </div>
-    <div id="rclosebox" class="hidden"><button class="b" id="rclose">Close</button></div>
+    <div id="rclosebox" class="hidden"><button class="b" id="rclose" data-i18n="close">Close</button></div>
   </div>
 </section>
 <section id="plans" class="hidden" role="dialog" aria-modal="true" aria-labelledby="ptitle">
   <div class="card">
-    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="ptitle" style="margin:0;font-size:24px">Get credits</h2><button class="pbtn x" id="pclose" aria-label="Close" style="width:44px;height:44px;font-size:18px">✕</button></div>
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 id="ptitle" style="margin:0;font-size:24px" data-i18n="p_title">Get credits</h2><button class="pbtn x" id="pclose" aria-label="Close" style="width:44px;height:44px;font-size:18px">✕</button></div>
     <p class="small" id="pwhy" style="margin:6px 0 12px"></p>
     <div class="codebox">
-      <div><span class="small">Your donation code</span><b id="pcode"></b></div>
-      <button class="b" id="pcopy">Copy code</button>
+      <div><span class="small" data-i18n="p_code">Your donation code</span><b id="pcode"></b></div>
+      <button class="b" id="pcopy" data-i18n="p_copy">Copy code</button>
     </div>
-    <ol class="steps">
-      <li>Copy your code.</li>
-      <li>Pick a plan below. Fonzip opens in a new tab.</li>
-      <li>Type the amount, <b>paste your code into the message box</b>, and tick <b>“Mesajım Gözüksün”</b> (show my message) so the code can be read.</li>
-      <li>Credits are added to your account automatically once the donation is confirmed.</li>
-    </ol>
+    <div class="fzguide" aria-label="What to do on the Fonzip form">
+      <div class="fzhead" data-i18n="fz_head">On the Fonzip form, do these 3 things or you won't get credits</div>
+      <div class="fzrow"><span class="fznum">1</span><div><b data-i18n="fz_1">Paste your code in the message box</b><div class="fzbox">“İzmir Amerikan Koleji için Mesajınız”<span class="fzcode" data-code></span></div></div></div>
+      <div class="fzrow"><span class="fznum">2</span><div><span class="fzcheck on">✓</span><b>Mesajım Gözüksün.</b> <span class="fztag must" data-i18n="fz_must">Required</span><div class="small" data-i18n="fz_2s">Without it, the site can't see your code.</div></div></div>
+      <div class="fzrow"><span class="fznum">3</span><div><span class="fzcheck on">✓</span><b>Bağış Miktarım Gözüksün.</b> <span class="fztag rec" data-i18n="fz_rec">Tick this too</span><div class="small" data-i18n="fz_3s">So the site knows how many credits to give.</div></div></div>
+      <div class="fzrow muted"><span class="fznum">–</span><div><span class="fzcheck">✓</span><b>Adım Gözüksün.</b> <span class="fztag opt" data-i18n="fz_opt">Optional</span><div class="small" data-i18n="fz_4s">Your name can stay hidden.</div></div></div>
+      <div class="small" style="margin-top:6px" data-i18n="fz_time">The site checks the campaign page every minute and adds your credits by itself, usually within 1–2 minutes.</div>
+    </div>
     <div id="plist"></div>
-    <p class="small" style="margin:14px 0 0">Donations go to Make-A-Wish Türkiye (Bir Dilek Tut Derneği) through the club's Fonzip campaign. The code works whoever pays, so a parent can donate for you. Forgot the code or credits missing? Email <b>makeawishaci@gmail.com</b> with your Fonzip receipt. <a href="#" class="openhelp">Help</a></p>
+    <div id="gostep" class="hidden">
+      <h3 id="gotitle" style="margin:4px 0 8px;font-size:20px"></h3>
+      <div class="codebox" style="margin-bottom:10px"><div><span class="small" data-i18n="go_copied">Copied to your clipboard. Paste it into the message box.</span><b data-code></b></div><button class="b alt" id="gocopy" data-label="Copy again" data-i18n-label="go_again" data-i18n="go_again">Copy again</button></div>
+      <label class="row gocheck"><input type="checkbox" id="goc1"> <span data-i18n="go_c1">I'll paste <b data-code></b> into the message box</span></label>
+      <label class="row gocheck"><input type="checkbox" id="goc2"> <span data-i18n="go_c2">I'll tick <b>Mesajım Gözüksün</b> and <b>Bağış Miktarım Gözüksün</b></span></label>
+      <div class="row" style="margin-top:12px"><a class="b gobtn disabled" id="golink" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="go_open">Open Fonzip ↗</a><button class="b alt" id="goback" style="margin:0" data-i18n="go_back">Back to plans</button></div>
+    </div>
+    <p class="small" style="margin:14px 0 0"><span data-i18n="p_foot">Donations go to Make-A-Wish Türkiye (Bir Dilek Tut Derneği) through the club's Fonzip campaign. The code works whoever pays, so a parent can donate for you. Forgot the code or credits missing? Email <b>makeawishaci@gmail.com</b> with your Fonzip receipt.</span> <a href="#" class="openhelp" data-i18n="help">Help</a></p>
   </div>
 </section>
 <div class="float" id="toast" role="status"></div>
@@ -293,15 +321,15 @@ body:not(.guest) .guest-only{display:none!important}
   <div id="seltxt" style="font-weight:500;margin-bottom:8px"></div>
   <div class="row" id="selrep">
     <select id="reason" aria-label="Reason">
-      <option>Inappropriate drawing</option><option>Offensive words or symbols</option><option>Personal info about someone</option><option>Other</option>
+      <option value="Inappropriate drawing" data-i18n="rs_1">Inappropriate drawing</option><option value="Offensive words or symbols" data-i18n="rs_2">Offensive words or symbols</option><option value="Personal info about someone" data-i18n="rs_3">Personal info about someone</option><option value="Other" data-i18n="rs_4">Other</option>
     </select>
-    <button class="b" id="send">Send report</button>
-    <button class="b alt" id="cancel1">Cancel</button>
+    <button class="b" id="send" data-i18n="send">Send report</button>
+    <button class="b alt" id="cancel1" data-i18n="cancel">Cancel</button>
   </div>
   <div class="row" id="seladm">
-    <button class="b" id="swipe">Wipe area</button>
-    <button class="b alt" id="shide">Hide from users</button>
-    <button class="b alt" id="cancel2">Cancel</button>
+    <button class="b" id="swipe" data-i18n="wipe">Wipe area</button>
+    <button class="b alt" id="shide" data-i18n="hide">Hide from users</button>
+    <button class="b alt" id="cancel2" data-i18n="cancel">Cancel</button>
   </div>
 </div>
 
@@ -330,7 +358,7 @@ body:not(.guest) .guest-only{display:none!important}
     <h2>Donations</h2>
     <div class="small">Raised so far: <b id="raised">0</b> TL. <b id="rate"></b></div>
     <h2 style="margin-top:16px;font-size:15px">Test a donation</h2>
-    <div class="small">Pretends Fonzip reported a donation, exactly like the real connection will. Put someone's code (ACI-XXXX) in the message.</div>
+    <div class="small">Pretends a donation appeared on the Fonzip page. Put someone's code (ACI-XXXX) in the message.</div>
     <div class="row" style="margin-top:8px">
       <input id="wemail" type="text" placeholder="message, e.g. ACI-7F3K" style="flex:2 1 160px">
       <input id="wamt" type="number" placeholder="TL" min="1" style="flex:1 1 70px">
@@ -340,15 +368,16 @@ body:not(.guest) .guest-only{display:none!important}
     <h2 style="margin-top:16px;font-size:15px">Give credits</h2>
     <div class="row"><input id="gemail" type="email" placeholder="username@my.aci.k12.tr" style="flex:2 1 160px"><input id="gn" type="number" placeholder="credits" style="flex:1 1 70px"><button class="b" id="gbtn2">Give</button></div>
     <div class="msg" id="gmsg" role="status"></div>
-    <h2 style="margin-top:16px;font-size:15px">Unmatched donations</h2>
-    <div class="small">Donations with no code and no known email. Give each one to the right person.</div>
+    <h2 style="margin-top:16px;font-size:15px">Donations to check</h2>
+    <div class="small" id="fzstate"></div>
+    <div class="small">Donations with no code, or with a hidden amount the site couldn't work out. Check the Fonzip page or the donor's receipt, then fill in what's missing.</div>
     <ul id="unmatched" class="adminlist"></ul>
   </div>
   <div class="card">
     <h2>Moderation</h2>
     <label class="row" style="font-weight:400;flex-wrap:nowrap"><input type="checkbox" id="erase" style="width:22px;height:22px;flex:none"> Eraser mode (click pixels to wipe, free)</label>
-    <label for="bemail">Ban a user</label>
-    <div class="row"><input id="bemail" type="email" placeholder="username@my.aci.k12.tr" style="flex:1 1 180px"><button class="b" id="ban">Ban</button><button class="b alt" id="unban">Unban</button><button class="b alt" id="rev">Revert their pixels</button></div>
+    <label for="bemail">Manage a user (ban, revert, admin rights)</label>
+    <div class="row"><input id="bemail" type="email" placeholder="username@my.aci.k12.tr" style="flex:1 1 180px"><button class="b" id="ban">Ban</button><button class="b alt" id="unban">Unban</button><button class="b alt" id="rev">Revert their pixels</button><button class="b alt" id="mkadmin">Make admin</button><button class="b alt" id="rmadmin">Remove admin</button></div>
     <div class="msg" id="bmsg" role="status"></div>
     <h2 style="margin-top:16px">Flags</h2>
     <div class="small">Reports on overlapping areas count together; 3 different people hide the area until you check it. Flagged areas have a red outline on the canvas. The burst check flags anyone who placed 30+ pixels in one 20×20 area in 10 minutes. (The AI image scan would add its flags here too.)</div>
@@ -379,8 +408,8 @@ body:not(.guest) .guest-only{display:none!important}
 // ===================== SETUP: paste your Supabase project's values here =====================
 // Supabase > Project Settings > API (or "Connect"). The publishable / anon key is meant to be
 // public: it only allows what the database rules allow. Never put the service_role key here.
-const SUPABASE_URL = 'https://nqiosngdrxxcilbsxmoo.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_-F8iEbeUf8Pu3grxPb8DFg_LiGnZ_cn';
+const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
+const SUPABASE_KEY = 'YOUR-PUBLISHABLE-OR-ANON-KEY';
 // ============================================================================================
 
 const DOMAINS = ['my.aci.k12.tr', 'aci.k12.tr'];
@@ -403,7 +432,7 @@ let lastView = null, me = null, color = -1, raised = 0, view = 'user', want = lo
 let adminData = null;
 const info = new Map();                // pixel index -> who placed it
 const ctx = $('cv').getContext('2d');
-$('dom1').textContent = DOMAINS.map(d => '@' + d).join(' or ');
+$('dom1').textContent = DOMAINS.map(d => '@' + d).join(' / ');
 $('rate').textContent = '1 TL = 2 credits, +10% from 25 TL, +20% from 50 TL, +30% from 100 TL.';
 
 const ssGet = k => { try{ return sessionStorage.getItem(k); }catch(e){ return null; } };
@@ -424,9 +453,9 @@ const ERR = {
   UNDER_REVIEW: 'This area is under review by the club.', OUT_OF_BOUNDS: 'That pixel is outside the canvas.',
   NO_SUCH_USER: 'No user with that email has signed in yet.', NOT_ADMIN: 'Only club admins can do that.',
   EMAIL_TAKEN: 'That email is already linked to another account.', BAD_EMAIL: 'Enter a valid email address.',
-  NO_SUCH_DONATION: 'That donation was already given to someone.',
+  NO_SUCH_DONATION: 'That donation was already given to someone.', NEED_AMOUNT: 'Fill in the amount in TL first.', LAST_ADMIN: "You can't remove the last admin. Make someone else admin first.",
 };
-function errText(e){ const m = String((e && (e.message || e.details)) || e); const k = Object.keys(ERR).find(k => m.includes(k)); return k ? ERR[k] : 'Something went wrong: ' + m; }
+function errText(e){ const m = String((e && (e.message || e.details)) || e); const k = Object.keys(ERR).find(k => m.includes(k)); return k ? (I18N.en['e_' + k] ? t('e_' + k) : ERR[k]) : t('e_other', {m}); }
 async function call(fn, args){
   if(!sb) throw new Error('The site is not connected to its database yet.');
   const {data, error} = await sb.rpc(fn, args || {});
@@ -450,6 +479,171 @@ function drawPx(i){
   ctx.fillRect(x, y, 1, 1);
 }
 function drawAll(){ for(let i = 0; i < W * H; i++) drawPx(i); }
+
+// ---------------------------------------------------------------- language (EN / TR)
+const I18N = {
+  en: {
+    l_tag: 'A shared pixel canvas. Every pixel is a donation to Make-A-Wish Türkiye.',
+    l_google: 'Sign in with Google',
+    l_use: 'Use your ACI school Google account (@my.aci.k12.tr or @aci.k12.tr).',
+    l_only1: 'Only school Google accounts', l_only2: 'can paint. Everyone else can still watch.',
+    l_close: 'Keep watching without signing in',
+    l_trouble: 'Trouble signing in? Email makeawishaci@gmail.com',
+    b_for: 'for Make-A-Wish Türkiye', b_raised: 'TL raised', rules: 'Rules', help: 'Help',
+    canvas: 'Canvas', admin: 'Admin', logout: 'Log out', signin: 'Sign in to paint', abar: 'Admin view',
+    a_title: 'Your account', a_code: 'Donation code', copy: 'Copy',
+    a_howto: 'When you donate on Fonzip: <b>paste this code into the message box</b>, and tick <b>“Mesajım Gözüksün”</b> (required) and <b>“Bağış Miktarım Gözüksün”</b>. Without these, the site can\'t give you credits. Your name can stay hidden.',
+    a_demail: 'Donation email', a_link: 'Link email', a_donate: 'Donate on the ACI Hayalimi Paylaş page ↗',
+    a_cost: 'Every pixel costs 1 credit, including painting over someone else\'s.', site_rules: 'Site rules',
+    a_ver: 'Test version 1. Questions: makeawishaci@gmail.com',
+    h_q1: 'How do I paint?', h_a1: 'Click a pixel to move the selector onto it. Click it again, or press <b>Place pixel</b>, pick a colour and press ✓. The palette stays open, so you can keep going: click the next pixel and press ✓ again (or press Enter, or click the same pixel twice). Press ✕ when you\'re done. Each pixel costs 1 credit, and every new account starts with 3.',
+    h_q2: 'How do I get more credits?', h_a2: 'Press <b>Get credits</b> and copy your donation code. Donate on the club\'s Fonzip page, paste the code into the message box and tick <b>“Mesajım Gözüksün”</b> (show my message) and <b>“Bağış Miktarım Gözüksün”</b> (show my amount). Your name can stay hidden. The site checks the campaign page every minute and adds your credits by itself.',
+    h_q3: 'My credits didn\'t arrive.', h_a3: 'Check that your code was in the message and that the message was set to show. If it still hasn\'t arrived, email us with your Fonzip receipt and your donation code, and we\'ll add the credits by hand.',
+    h_q4: 'Someone drew something inappropriate.', h_a4: 'Press <b>Report an area</b> and drag a box around it. Club admins review reports, and an area is hidden automatically after 3 different people report it.',
+    h_q5: 'How do I move around the canvas?', h_a5: 'Drag to move. Scroll, pinch, or use + and − to zoom. The lock button freezes the view so you can click pixels without the canvas moving.',
+    h_contact: 'Contact the ACI Make-A-Wish club', h_email: 'Email us', h_copy: 'Copy address',
+    r_title: 'ACI Place rules',
+    r1: '<b>Appropriate content.</b> All content placed on the canvas must be suitable for a school environment. Sexual, violent, hateful, discriminatory or otherwise offensive images, text and symbols are prohibited.',
+    r2: '<b>Respect for others.</b> Users may not post personal information about any individual, including names, likenesses or contact details, or any content intended to harass, mock or bully another person.',
+    r3: '<b>Account use.</b> Each account is for the personal use of its owner only. Accounts may not be shared, and users may not place pixels on behalf of another person\'s account.',
+    r4: '<b>Donations and credits.</b> All donations are voluntary and are made directly to Make-A-Wish Türkiye (Bir Dilek Tut Derneği). Credits have no monetary value, cannot be transferred, and are not refundable through this site.',
+    r_foot: 'Club administrators reserve the right to remove content, reverse a user\'s pixels and suspend accounts that breach these rules. Serious breaches will be reported to the school administration. Questions: makeawishaci@gmail.com',
+    r_agree: 'I have read and agree to the ACI Place rules', r_start: 'Start painting', r_decline: 'Not now, just watch', close: 'Close',
+    r_why_must: 'Please read the following rules before taking part. Every pixel you place is linked to your school account.',
+    r_why: 'Every pixel placed is linked to the account that placed it.',
+    p_title: 'Get credits', p_code: 'Your donation code', p_copy: 'Copy code',
+    fz_head: 'On the Fonzip form, do these 3 things or you won\'t get credits',
+    fz_1: 'Paste your code in the message box', fz_must: 'Required', fz_rec: 'Tick this too', fz_opt: 'Optional',
+    fz_2s: 'Without it, the site can\'t see your code.', fz_3s: 'So the site knows how many credits to give.', fz_4s: 'Your name can stay hidden.',
+    fz_time: 'The site checks the campaign page every minute and adds your credits by itself, usually within 1–2 minutes.',
+    go_copied: 'Copied to your clipboard. Paste it into the message box.', go_again: 'Copy again',
+    go_c1: 'I\'ll paste <b data-code></b> into the message box', go_c2: 'I\'ll tick <b>Mesajım Gözüksün</b> and <b>Bağış Miktarım Gözüksün</b>',
+    go_open: 'Open Fonzip ↗', go_back: 'Back to plans', go_title: 'Before you donate {tl} TL',
+    p_foot: 'Donations go to Make-A-Wish Türkiye (Bir Dilek Tut Derneği) through the club\'s Fonzip campaign. The code works whoever pays, so a parent can donate for you. Forgot the code or credits missing? Email <b>makeawishaci@gmail.com</b> with your Fonzip receipt.',
+    rs_1: 'Inappropriate drawing', rs_2: 'Offensive words or symbols', rs_3: 'Personal info about someone', rs_4: 'Other',
+    send: 'Send report', cancel: 'Cancel', wipe: 'Wipe area', hide: 'Hide from users',
+    place: 'Place pixel', getcred: 'Get credits', cost1: '· 1 credit', free: '· free', credits_n: '{n} credits', getcred_n: 'Get credits ({n})',
+    need1: 'You need 1 credit for a pixel', seeplans: 'See credit plans',
+    report: 'Report an area', report_cancel: 'Cancel report', select: 'Select area', select_cancel: 'Cancel selection',
+    report_drag: 'Drag a box around the drawing you want to report.', select_drag: 'Drag a box over the area to moderate.',
+    selected: 'Selected {area} ({w}×{h})',
+    review: 'Under review by the club', blank: 'Blank pixel', you: 'You',
+    placed_admin: 'Placed (admin, free).', placed_last: 'Placed. That was your last credit. Press Get credits for more.',
+    placed_n: 'Placed. {n} credits left.', placed_1: 'Placed. 1 credit left.',
+    out_why: 'You\'re out of credits. Each pixel costs 1 credit.', plans_why: 'You have {n} credits. Pick a plan and donate on Fonzip.',
+    thanks_rules: 'Thanks! Pick a pixel and press Place pixel.', declined: 'No problem. You can watch, and sign in again any time to paint.',
+    copied: 'Copied ✓', copy_blocked: 'Copy blocked here. Your code is {code}', copy_blocked_addr: 'Copy blocked here. The address is {addr}',
+    plan_names: ['Starter', 'Supporter', 'Wish-maker', 'Star'], popular: 'Most popular', credits_word: ' credits',
+    bonus: '+{n}% bonus credits', about_px: 'About {n} pixels', on_fz_1: 'On Fonzip: type ', on_fz_2: ' + paste your code', donate_tl: 'Donate {tl} TL',
+    go_toast: 'Remember: paste {code} and tick both boxes. Credits arrive within 1–2 minutes.',
+    linked: 'Linked. Donations from this email now go to you.', linked_n: 'Linked, and {n} waiting credits were added.',
+    rep_already: 'You already reported this area.', rep_hidden: 'Reported. This area is now hidden until an admin checks it.',
+    rep_n: 'Reported ({n} of {max}). Admins can see it, and it hides after {max} different people report it.',
+    arrived: '+{n} credits arrived. Thank you!',
+    si_place: 'Sign in with your school account to place pixels.', si_report: 'Sign in to report an area.', si_credits: 'Sign in to get credits.',
+    si_admin: 'Sign in as a club admin to open the admin page.', si_failed: 'Sign-in didn\'t work: {err}',
+    refused: '{email} can\'t paint here: {why}. Sign in with your ACI school Google account, or email {support} if this is a mistake.',
+    not_school: 'not a school account', not_connected: 'The site is not connected to its database yet (see the setup guide).',
+    locked: 'View locked. Dragging and zooming are off; click pixels to select them.', unlocked: 'View unlocked.',
+    e_NOT_SIGNED_IN: 'Please sign in first.', e_NOT_ALLOWED: 'Only ACI school accounts can do that.',
+    e_BANNED: 'Your account has been suspended by the club.', e_RULES: 'Please accept the rules first.',
+    e_NO_CREDITS: 'You\'re out of credits.', e_TOO_FAST: 'Slow down a little and try again.',
+    e_UNDER_REVIEW: 'This area is under review by the club.', e_OUT_OF_BOUNDS: 'That pixel is outside the canvas.',
+    e_EMAIL_TAKEN: 'That email is already linked to another account.', e_BAD_EMAIL: 'Enter a valid email address.',
+    e_other: 'Something went wrong: {m}',
+  },
+  tr: {
+    l_tag: 'Ortak bir piksel tuvali. Her piksel, Make-A-Wish Türkiye\'ye yapılan bir bağış.',
+    l_google: 'Google ile giriş yap',
+    l_use: 'ACI okul Google hesabını kullan (@my.aci.k12.tr veya @aci.k12.tr).',
+    l_only1: 'Sadece okul Google hesapları', l_only2: 'boyama yapabilir. Diğer herkes izleyebilir.',
+    l_close: 'Giriş yapmadan izlemeye devam et',
+    l_trouble: 'Giriş yapamıyor musun? makeawishaci@gmail.com adresine yaz.',
+    b_for: 'Make-A-Wish Türkiye için', b_raised: 'TL toplandı', rules: 'Kurallar', help: 'Yardım',
+    canvas: 'Tuval', admin: 'Yönetim', logout: 'Çıkış yap', signin: 'Boyamak için giriş yap', abar: 'Yönetici görünümü',
+    a_title: 'Hesabın', a_code: 'Bağış kodu', copy: 'Kopyala',
+    a_howto: 'Fonzip\'te bağış yaparken: <b>bu kodu mesaj kutusuna yapıştır</b>, <b>“Mesajım Gözüksün”</b> (zorunlu) ve <b>“Bağış Miktarım Gözüksün”</b> kutularını işaretle. Bunlar olmadan site sana kredi veremez. Adın gizli kalabilir.',
+    a_demail: 'Bağış e-postası', a_link: 'E-postayı bağla', a_donate: 'ACI Hayalimi Paylaş sayfasında bağış yap ↗',
+    a_cost: 'Her piksel 1 kredi, başkasının pikselinin üstüne boyamak da dahil.', site_rules: 'Site kuralları',
+    a_ver: 'Test sürümü 1. Sorular: makeawishaci@gmail.com',
+    h_q1: 'Nasıl boyarım?', h_a1: 'Seçiciyi bir piksele taşımak için o piksele tıkla. Tekrar tıkla ya da <b>Piksel koy</b>\'a bas, bir renk seç ve ✓\'ye bas. Palet açık kalır, böylece devam edebilirsin: sonraki piksele tıkla ve tekrar ✓\'ye bas (veya Enter\'a bas, ya da aynı piksele iki kez tıkla). Bitince ✕\'e bas. Her piksel 1 kredi; her yeni hesap 3 krediyle başlar.',
+    h_q2: 'Nasıl daha fazla kredi alırım?', h_a2: '<b>Kredi al</b>\'a bas ve bağış kodunu kopyala. Kulübün Fonzip sayfasında bağış yap, kodu mesaj kutusuna yapıştır ve <b>“Mesajım Gözüksün”</b> ile <b>“Bağış Miktarım Gözüksün”</b> kutularını işaretle. Adın gizli kalabilir. Site kampanya sayfasını her dakika kontrol eder ve kredilerini kendisi ekler.',
+    h_q3: 'Kredilerim gelmedi.', h_a3: 'Kodunun mesajda olduğundan ve mesajın görünür olarak ayarlandığından emin ol. Hâlâ gelmediyse Fonzip makbuzun ve bağış kodunla bize e-posta at, kredileri elle ekleriz.',
+    h_q4: 'Biri uygunsuz bir şey çizdi.', h_a4: '<b>Alan bildir</b>\'e bas ve etrafına bir kutu çiz. Kulüp yöneticileri bildirimleri inceler; 3 farklı kişi bildirdiğinde alan otomatik olarak gizlenir.',
+    h_q5: 'Tuvalde nasıl gezinirim?', h_a5: 'Hareket etmek için sürükle. Yakınlaştırmak için kaydır, iki parmakla sıkıştır veya + ve − kullan. Kilit düğmesi görünümü sabitler, böylece tuval kaymadan piksellere tıklayabilirsin.',
+    h_contact: 'ACI Make-A-Wish kulübüne ulaş', h_email: 'Bize yaz', h_copy: 'Adresi kopyala',
+    r_title: 'ACI Place kuralları',
+    r1: '<b>Uygun içerik.</b> Tuvale konulan tüm içerik okul ortamına uygun olmalıdır. Cinsel, şiddet içeren, nefret söylemi barındıran, ayrımcı veya başka şekilde rahatsız edici görseller, yazılar ve semboller yasaktır.',
+    r2: '<b>Başkalarına saygı.</b> Kullanıcılar hiç kimsenin adı, görüntüsü veya iletişim bilgileri dahil kişisel bilgilerini ya da başka birini taciz etmeye, alay etmeye veya zorbalık yapmaya yönelik herhangi bir içeriği paylaşamaz.',
+    r3: '<b>Hesap kullanımı.</b> Her hesap yalnızca sahibinin kişisel kullanımı içindir. Hesaplar paylaşılamaz ve kullanıcılar başka birinin hesabı adına piksel koyamaz.',
+    r4: '<b>Bağışlar ve krediler.</b> Tüm bağışlar gönüllüdür ve doğrudan Make-A-Wish Türkiye\'ye (Bir Dilek Tut Derneği) yapılır. Kredilerin parasal değeri yoktur, devredilemez ve bu site üzerinden iade edilemez.',
+    r_foot: 'Kulüp yöneticileri, bu kuralları ihlal eden içerikleri kaldırma, kullanıcının piksellerini geri alma ve hesapları askıya alma hakkını saklı tutar. Ciddi ihlaller okul yönetimine bildirilir. Sorular: makeawishaci@gmail.com',
+    r_agree: 'ACI Place kurallarını okudum ve kabul ediyorum', r_start: 'Boyamaya başla', r_decline: 'Şimdi değil, sadece izle', close: 'Kapat',
+    r_why_must: 'Katılmadan önce lütfen aşağıdaki kuralları oku. Koyduğun her piksel okul hesabına bağlıdır.',
+    r_why: 'Konulan her piksel, onu koyan hesaba bağlıdır.',
+    p_title: 'Kredi al', p_code: 'Bağış kodun', p_copy: 'Kodu kopyala',
+    fz_head: 'Fonzip formunda bu 3 şeyi yap, yoksa kredi alamazsın',
+    fz_1: 'Kodunu mesaj kutusuna yapıştır', fz_must: 'Zorunlu', fz_rec: 'Bunu da işaretle', fz_opt: 'İsteğe bağlı',
+    fz_2s: 'Bu olmadan site kodunu göremez.', fz_3s: 'Böylece site kaç kredi vereceğini bilir.', fz_4s: 'Adın gizli kalabilir.',
+    fz_time: 'Site kampanya sayfasını her dakika kontrol eder ve kredilerini kendisi ekler, genellikle 1–2 dakika içinde.',
+    go_copied: 'Panoya kopyalandı. Mesaj kutusuna yapıştır.', go_again: 'Tekrar kopyala',
+    go_c1: '<b data-code></b> kodunu mesaj kutusuna yapıştıracağım', go_c2: '<b>Mesajım Gözüksün</b> ve <b>Bağış Miktarım Gözüksün</b> kutularını işaretleyeceğim',
+    go_open: 'Fonzip\'i aç ↗', go_back: 'Planlara dön', go_title: '{tl} TL bağış yapmadan önce',
+    p_foot: 'Bağışlar kulübün Fonzip kampanyası üzerinden Make-A-Wish Türkiye\'ye (Bir Dilek Tut Derneği) gider. Kod, ödemeyi kim yaparsa yapsın çalışır; yani bir velin de senin için bağış yapabilir. Kodu mu unuttun ya da kredilerin gelmedi mi? Fonzip makbuzunla <b>makeawishaci@gmail.com</b> adresine yaz.',
+    rs_1: 'Uygunsuz çizim', rs_2: 'Rahatsız edici kelime veya sembol', rs_3: 'Biri hakkında kişisel bilgi', rs_4: 'Diğer',
+    send: 'Bildirimi gönder', cancel: 'Vazgeç', wipe: 'Alanı temizle', hide: 'Kullanıcılardan gizle',
+    place: 'Piksel koy', getcred: 'Kredi al', cost1: '· 1 kredi', free: '· ücretsiz', credits_n: '{n} kredi', getcred_n: 'Kredi al ({n})',
+    need1: 'Bir piksel için 1 krediye ihtiyacın var', seeplans: 'Kredi planlarını gör',
+    report: 'Alan bildir', report_cancel: 'Bildirimi iptal et', select: 'Alan seç', select_cancel: 'Seçimi iptal et',
+    report_drag: 'Bildirmek istediğin çizimin etrafına bir kutu çiz.', select_drag: 'Yönetmek istediğin alanın üstüne bir kutu çiz.',
+    selected: '{area} seçildi ({w}×{h})',
+    review: 'Kulüp tarafından inceleniyor', blank: 'Boş piksel', you: 'Sen',
+    placed_admin: 'Kondu (yönetici, ücretsiz).', placed_last: 'Kondu. Bu son kredindi. Daha fazlası için Kredi al\'a bas.',
+    placed_n: 'Kondu. {n} kredin kaldı.', placed_1: 'Kondu. 1 kredin kaldı.',
+    out_why: 'Kredin bitti. Her piksel 1 kredi.', plans_why: '{n} kredin var. Bir plan seç ve Fonzip\'te bağış yap.',
+    thanks_rules: 'Teşekkürler! Bir piksel seç ve Piksel koy\'a bas.', declined: 'Sorun değil. İzleyebilirsin, boyamak için istediğin zaman giriş yapabilirsin.',
+    copied: 'Kopyalandı ✓', copy_blocked: 'Burada kopyalama engellendi. Kodun: {code}', copy_blocked_addr: 'Burada kopyalama engellendi. Adres: {addr}',
+    plan_names: ['Başlangıç', 'Destekçi', 'Dilek Gerçekleştiren', 'Yıldız'], popular: 'En popüler', credits_word: ' kredi',
+    bonus: '+%{n} bonus kredi', about_px: 'Yaklaşık {n} piksel', on_fz_1: 'Fonzip\'te: ', on_fz_2: ' yaz + kodunu yapıştır', donate_tl: '{tl} TL bağış yap',
+    go_toast: 'Unutma: {code} kodunu yapıştır ve iki kutuyu da işaretle. Krediler 1–2 dakika içinde gelir.',
+    linked: 'Bağlandı. Bu e-postadan gelen bağışlar artık sana gelecek.', linked_n: 'Bağlandı ve bekleyen {n} kredi eklendi.',
+    rep_already: 'Bu alanı zaten bildirdin.', rep_hidden: 'Bildirildi. Bu alan, bir yönetici kontrol edene kadar gizlendi.',
+    rep_n: 'Bildirildi ({n}/{max}). Yöneticiler görebilir; {max} farklı kişi bildirdiğinde alan gizlenir.',
+    arrived: '+{n} kredi geldi. Teşekkürler!',
+    si_place: 'Piksel koymak için okul hesabınla giriş yap.', si_report: 'Alan bildirmek için giriş yap.', si_credits: 'Kredi almak için giriş yap.',
+    si_admin: 'Yönetim sayfasını açmak için kulüp yöneticisi olarak giriş yap.', si_failed: 'Giriş başarısız oldu: {err}',
+    refused: '{email} burada boyama yapamaz: {why}. ACI okul Google hesabınla giriş yap; bir hata olduğunu düşünüyorsan {support} adresine yaz.',
+    not_school: 'okul hesabı değil', not_connected: 'Site henüz veritabanına bağlı değil (kurulum rehberine bak).',
+    locked: 'Görünüm kilitlendi. Sürükleme ve yakınlaştırma kapalı; seçmek için piksellere tıkla.', unlocked: 'Görünüm kilidi açıldı.',
+    e_NOT_SIGNED_IN: 'Lütfen önce giriş yap.', e_NOT_ALLOWED: 'Bunu sadece ACI okul hesapları yapabilir.',
+    e_BANNED: 'Hesabın kulüp tarafından askıya alındı.', e_RULES: 'Lütfen önce kuralları kabul et.',
+    e_NO_CREDITS: 'Kredin bitti.', e_TOO_FAST: 'Biraz yavaşla ve tekrar dene.',
+    e_UNDER_REVIEW: 'Bu alan kulüp tarafından inceleniyor.', e_OUT_OF_BOUNDS: 'Bu piksel tuvalin dışında.',
+    e_EMAIL_TAKEN: 'Bu e-posta zaten başka bir hesaba bağlı.', e_BAD_EMAIL: 'Geçerli bir e-posta adresi gir.',
+    e_other: 'Bir şeyler ters gitti: {m}',
+  },
+};
+let lang = (() => { try{ const s = localStorage.getItem('aci-lang'); if(s === 'en' || s === 'tr') return s; }catch(e){}
+  return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'; })();
+function t(k, v){
+  let s = I18N[lang][k] ?? I18N.en[k] ?? k;
+  if(v && typeof s === 'string') for(const n in v) s = s.split('{' + n + '}').join(v[n]);
+  return s;
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.innerHTML = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-label]').forEach(e => { e.dataset.label = t(e.dataset.i18nLabel); });
+  document.querySelectorAll('#plans [data-code]').forEach(e => { e.textContent = me ? me.code : ''; });
+  $('lang-en').classList.toggle('on', lang === 'en'); $('lang-tr').classList.toggle('on', lang === 'tr');
+  $('langbtn').setAttribute('aria-label', lang === 'en' ? 'Türkçe\'ye geç' : 'Switch to English');
+  $('rep').textContent = mode === 'report' ? t('report_cancel') : t('report');
+  $('selbtn').textContent = mode === 'select' ? t('select_cancel') : t('select');
+  credPill(); lastSel = -1; placeSelector();
+  if(!$('plans').classList.contains('hidden') && me) openPlans();
+  if(!$('rules').classList.contains('hidden')) $('rwhy').textContent = $('ragree').classList.contains('hidden') ? t('r_why') : t('r_why_must');
+}
+$('langbtn').onclick = () => { lang = lang === 'en' ? 'tr' : 'en'; try{ localStorage.setItem('aci-lang', lang); }catch(e){} applyLang(); };
 
 // ---------------------------------------------------------------- canvas data
 function b64ToBytes(s){ const bin = atob(s); const a = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
@@ -483,11 +677,11 @@ async function refreshMe(){
   if(m && !m.allowed){
     await sb.auth.signOut();
     me = null; route();
-    openLogin(`${m.email} can't paint here: ${m.reject_reason || 'not a school account'}. Sign in with your ACI school Google account, or email ${SUPPORT} if this is a mistake.`);
+    openLogin(t('refused', {email: m.email, why: m.reject_reason || t('not_school'), support: SUPPORT}));
     return;
   }
   me = m;
-  if(me && before && me.credits > before.credits && !isAdminMe()) toast(`+${me.credits - before.credits} credits arrived. Thank you!`, 'ok');
+  if(me && before && me.credits > before.credits && !isAdminMe()) toast(t('arrived', {n: me.credits - before.credits}), 'ok');
   if(me && !before){
     $('login').classList.add('hidden');
     $('demail').value = me.donation_email || '';
@@ -506,33 +700,33 @@ function refresh(){
 }
 function credPill(){
   const b = $('credbtn');
-  if(!me){ $('placebtn').classList.remove('low'); $('plabel').textContent = 'Place pixel'; $('pcost').textContent = ''; return; }
-  if(isAdminMe()){ b.classList.remove('low'); $('placebtn').classList.remove('low'); $('plabel').textContent = 'Place pixel'; $('pcost').textContent = '· free'; b.innerHTML = '<span id="cred">∞</span>&nbsp;credits'; return; }
+  if(!me){ $('placebtn').classList.remove('low'); $('plabel').textContent = t('place'); $('pcost').textContent = ''; return; }
+  if(isAdminMe()){ b.classList.remove('low'); $('placebtn').classList.remove('low'); $('plabel').textContent = t('place'); $('pcost').textContent = t('free'); b.textContent = t('credits_n', {n: '∞'}); return; }
   const low = me.credits < 1;
   b.classList.toggle('low', low);
-  $('plabel').textContent = low ? 'Get credits' : 'Place pixel';
+  $('plabel').textContent = low ? t('getcred') : t('place');
   $('placebtn').classList.toggle('low', low);
-  $('pcost').textContent = low ? '' : '· 1 credit';
-  b.textContent = low ? `Get credits (${me.credits})` : `${me.credits} credits`;
-  b.title = low ? 'You need 1 credit for a pixel' : 'See credit plans';
+  $('pcost').textContent = low ? '' : t('cost1');
+  b.textContent = low ? t('getcred_n', {n: me.credits}) : t('credits_n', {n: me.credits});
+  b.title = low ? t('need1') : t('seeplans');
 }
 
 // ---------------------------------------------------------------- pixel info under the selector
 let infoReq = 0;
 function showInfo(i){
-  const t = $('pinfo'), r = info.get(i); t.textContent = '';
-  if(!r){ t.textContent = '…'; return; }
-  if(r.hidden){ t.textContent = 'Under review by the club'; return; }
-  if(r.blank){ t.textContent = 'Blank pixel'; return; }
-  const b = document.createElement('b'); b.textContent = r.mine ? 'You' : r.name; t.append(b);
+  const el = $('pinfo'), r = info.get(i); el.textContent = '';
+  if(!r){ el.textContent = '…'; return; }
+  if(r.hidden){ el.textContent = t('review'); return; }
+  if(r.blank){ el.textContent = t('blank'); return; }
+  const b = document.createElement('b'); b.textContent = r.mine ? t('you') : r.name; el.append(b);
 }
 function describe(i){
   credPill();
-  const t = $('pinfo');
-  if(!isAdminMe() && hiddenAt(i)){ t.textContent = 'Under review by the club'; return; }
-  if(px[i] === 0){ t.textContent = 'Blank pixel'; return; }
+  const el = $('pinfo');
+  if(!isAdminMe() && hiddenAt(i)){ el.textContent = t('review'); return; }
+  if(px[i] === 0){ el.textContent = t('blank'); return; }
   if(info.has(i) || !sb){ showInfo(i); return; }
-  t.textContent = '…';
+  el.textContent = '…';
   clearTimeout(infoReq);
   infoReq = setTimeout(async () => {     // only ask once the selector has stopped moving
     if(selIdx() !== i) return;
@@ -556,7 +750,7 @@ function selectColour(i){
   placeSelector();
 }
 function openPalette(){
-  if(!me) return openLogin('Sign in with your school account to place pixels.');
+  if(!me) return openLogin(t('si_place'));
   if(!me.agreed) return openRules(true);
   if(mode !== 'paint') setMode('paint');
   palOpen = true; $('dclosed').classList.add('hidden'); $('dopen').classList.remove('hidden');
@@ -567,10 +761,16 @@ function closePalette(){
   $('dopen').classList.add('hidden'); $('dclosed').classList.remove('hidden');
   placeSelector();
 }
+// the palette stays open after painting, so you can keep going: pick a pixel, press ✓ (or Enter, or click it again)
+function placeKeepOpen(){
+  if(!placeAt(selIdx())) return;
+  placeSelector();
+  if(!isAdminMe() && me.credits < 1) closePalette();
+}
 function placeAt(i){
-  if(me.banned){ msg('pmsg', ERR.BANNED); return false; }
-  if(!isAdminMe() && hiddenAt(i)){ msg('pmsg', ERR.UNDER_REVIEW); return false; }
-  if(!isAdminMe() && me.credits < 1){ openPlans("You're out of credits. Each pixel costs 1 credit."); return false; }
+  if(me.banned){ msg('pmsg', t('e_BANNED')); return false; }
+  if(!isAdminMe() && hiddenAt(i)){ msg('pmsg', t('e_UNDER_REVIEW')); return false; }
+  if(!isAdminMe() && me.credits < 1){ openPlans(t('out_why')); return false; }
   const prev = px[i], c = color, x = i % W, y = Math.floor(i / W);
   px[i] = c + 1; drawPx(i);                         // show it straight away
   if(!isAdminMe()) me.credits -= 1;
@@ -578,7 +778,7 @@ function placeAt(i){
   call('place_pixel', {px: x, py: y, pcolor: c}).then(r => {
     me.credits = r.credits; info.delete(i); credPill();
     if(selIdx() === i){ lastSel = -1; placeSelector(); }
-    msg('pmsg', isAdminMe() ? 'Placed (admin, free).' : `Placed. ${r.credits} credit${r.credits === 1 ? '' : 's'} left.`, true);
+    msg('pmsg', isAdminMe() ? t('placed_admin') : r.credits === 0 ? t('placed_last') : r.credits === 1 ? t('placed_1') : t('placed_n', {n: r.credits}), true);
   }).catch(e => {
     px[i] = prev; drawPx(i); refreshMe();
     msg('pmsg', errText(e));
@@ -595,7 +795,10 @@ $('cv').addEventListener('click', ev => {
     if(locked){ lockSel = i; lastSel = -1; placeSelector(); } else glideTo(x + .5, y + .5);
     return;
   }
-  if(i === selIdx()) return openPalette();       // second click on the selected pixel opens the palette
+  if(i === selIdx()){                            // second click on the selected pixel:
+    if(palOpen && color >= 0) return placeKeepOpen();   //   palette open with a colour -> paint it
+    return openPalette();                               //   otherwise open the palette
+  }
   if(locked){ lockSel = i; lastSel = -1; placeSelector(); return; }
   glideTo(i % W + .5, Math.floor(i / W) + .5);    // first click moves the selector there
 });
@@ -608,17 +811,17 @@ function cell(ev){
 // ---------------------------------------------------------------- dialogs: rules, help, credits
 function openRules(mustAgree){
   $('ragree').classList.toggle('hidden', !mustAgree); $('rclosebox').classList.toggle('hidden', mustAgree);
-  $('rwhy').textContent = mustAgree ? 'Please read the following rules before taking part. Every pixel you place is linked to your school account.' : 'Every pixel placed is linked to the account that placed it.';
+  $('rwhy').textContent = mustAgree ? t('r_why_must') : t('r_why');
   $('rcheck').checked = false; $('raccept').disabled = true;
   $('rules').classList.remove('hidden'); (mustAgree ? $('rcheck') : $('rclose')).focus();
 }
 function closeRules(){ $('rules').classList.add('hidden'); }
 $('rcheck').onchange = () => { $('raccept').disabled = !$('rcheck').checked; };
 $('raccept').onclick = async () => {
-  try{ await call('agree_rules'); me.agreed = true; closeRules(); toast('Thanks! Pick a pixel and press Place pixel.', 'ok'); }
+  try{ await call('agree_rules'); me.agreed = true; closeRules(); toast(t('thanks_rules'), 'ok'); }
   catch(e){ toast(errText(e), 'bad'); }
 };
-$('rdecline').onclick = async () => { closeRules(); await sb.auth.signOut(); toast('No problem. You can watch, and sign in again any time to paint.', 'ok'); };
+$('rdecline').onclick = async () => { closeRules(); await sb.auth.signOut(); toast(t('declined'), 'ok'); };
 $('rclose').onclick = closeRules;
 function openHelp(){ $('acct').classList.add('hidden'); closePlans(); $('help').classList.remove('hidden'); $('hclose').focus(); }
 function closeHelp(){ $('help').classList.add('hidden'); }
@@ -628,56 +831,80 @@ $('help').addEventListener('click', ev => { if(ev.target === $('help')) closeHel
 document.addEventListener('keydown', ev => { if(ev.key === 'Escape') closeHelp(); });
 document.querySelectorAll('.openhelp').forEach(a => a.onclick = ev => { ev.preventDefault(); openHelp(); });
 $('hcopy').onclick = () => {
-  const b = $('hcopy'), done = () => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy address'; }, 1800); };
-  try{ navigator.clipboard.writeText(SUPPORT).then(done, () => toast('Copy blocked here. The address is ' + SUPPORT, 'ok')); }catch(e){ toast('The address is ' + SUPPORT, 'ok'); }
+  const b = $('hcopy'), done = () => { b.textContent = t('copied'); setTimeout(() => { b.textContent = t('h_copy'); }, 1800); };
+  try{ navigator.clipboard.writeText(SUPPORT).then(done, () => toast(t('copy_blocked_addr', {addr: SUPPORT}), 'ok')); }catch(e){ toast(t('copy_blocked_addr', {addr: SUPPORT}), 'ok'); }
 };
 $('rulelink2').onclick = ev => { ev.preventDefault(); openRules(false); };
 $('rulelink').onclick = ev => { ev.preventDefault(); $('acct').classList.add('hidden'); openRules(false); };
-$('placebtn').onclick = () => me && $('placebtn').classList.contains('low') ? openPlans("You're out of credits. Each pixel costs 1 credit.") : openPalette();
+$('placebtn').onclick = () => me && $('placebtn').classList.contains('low') ? openPlans(t('out_why')) : openPalette();
 $('credbtn').onclick = () => openPlans();
 $('pclose').onclick = closePlans;
 function copyCode(btn){
   const c = me.code;
-  const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = btn.dataset.label || 'Copy code'; }, 1800); };
-  try{ navigator.clipboard.writeText(c).then(done, () => { toast('Copy blocked here. Your code is ' + c, 'ok'); }); }catch(e){ toast('Your code is ' + c, 'ok'); }
+  const done = () => { btn.textContent = t('copied'); setTimeout(() => { btn.textContent = btn.dataset.label || t('p_copy'); }, 1800); };
+  try{ navigator.clipboard.writeText(c).then(done, () => { toast(t('copy_blocked', {code: c}), 'ok'); }); }catch(e){ toast(t('copy_blocked', {code: c}), 'ok'); }
 }
 $('pcopy').onclick = () => copyCode($('pcopy'));
 $('acopy').onclick = () => copyCode($('acopy'));
 $('plans').addEventListener('click', ev => { if(ev.target === $('plans')) closePlans(); });
 document.addEventListener('keydown', ev => { if(ev.key === 'Escape') closePlans(); });
 $('pcancel').onclick = closePalette;
-$('pok').onclick = () => { if(color >= 0 && placeAt(selIdx())) closePalette(); };
+$('pok').onclick = () => { if(color >= 0) placeKeepOpen(); };
 document.addEventListener('keydown', ev => {
   if(ev.target.matches('input,textarea,select')) return;
   if(ev.key === 'Escape' && palOpen) closePalette();
-  if(ev.key === 'Enter' && palOpen && color >= 0 && placeAt(selIdx())) closePalette();
+  if(ev.key === 'Enter' && palOpen && color >= 0) placeKeepOpen();
 });
 function openPlans(why){
-  if(!me) return openLogin('Sign in to get credits.');
-  $('pwhy').textContent = why || `You have ${isAdminMe() ? '∞' : me.credits} credits. Pick a plan and donate on Fonzip.`;
-  $('pcode').textContent = me.code; $('pcopy').textContent = 'Copy code';
+  if(!me) return openLogin(t('si_credits'));
+  $('pwhy').textContent = why || t('plans_why', {n: isAdminMe() ? '∞' : me.credits});
+  $('pcode').textContent = me.code; $('pcopy').textContent = t('p_copy');
   const list = $('plist'); list.innerHTML = '';
   PLANS.forEach(([name, tl, bonus], k) => {
     const d = document.createElement('div'); d.className = 'plan' + (k === 2 ? ' best' : '');
     const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; d.append(e); return e; };
-    if(k === 2) el('span', 'tag', 'Most popular');
-    el('span', 'nm', `${name} · ${tl} TL`);
-    const cr = el('span', 'cr', String(creditsFor(tl))); const u = document.createElement('span'); u.textContent = ' credits'; cr.append(u);
-    el('span', 'bonus', bonus ? `+${Math.round(bonus * 100)}% bonus credits` : '');
-    el('span', 'small', `About ${creditsFor(tl)} pixels`);
-    const ty = el('span', 'type small'); ty.append('On Fonzip: type '); const tb = document.createElement('b'); tb.textContent = `${tl} TL`; ty.append(tb, ' + paste your code');
-    const a = el('a', 'b', `Donate ${tl} TL on Fonzip ↗`); a.href = FONZIP_URL; a.target = '_blank'; a.rel = 'noopener';
+    if(k === 2) el('span', 'tag', t('popular'));
+    el('span', 'nm', `${t('plan_names')[k] || name} · ${tl} TL`);
+    const cr = el('span', 'cr', String(creditsFor(tl))); const u = document.createElement('span'); u.textContent = t('credits_word'); cr.append(u);
+    el('span', 'bonus', bonus ? t('bonus', {n: Math.round(bonus * 100)}) : '');
+    el('span', 'small', t('about_px', {n: creditsFor(tl)}));
+    const ty = el('span', 'type small'); ty.append(t('on_fz_1')); const tb = document.createElement('b'); tb.textContent = `${tl} TL`; ty.append(tb, t('on_fz_2'));
+    const a = el('button', 'b', t('donate_tl', {tl})); a.onclick = () => openGo(tl);
     list.append(d);
   });
+  document.querySelectorAll('#plans [data-code]').forEach(e => { e.textContent = me.code; });
+  showGo(false);
   $('plans').classList.remove('hidden'); $('pclose').focus();
 }
+// "before you go" step: copies the code and makes donors confirm the two boxes
+function showGo(on){
+  $('gostep').classList.toggle('hidden', !on);
+  $('plist').classList.toggle('hidden', on);
+  document.querySelector('#plans > .card > .codebox').classList.toggle('hidden', on);   // the go-step shows the code itself
+}
+function openGo(tl){
+  $('gotitle').textContent = t('go_title', {tl});
+  $('goc1').checked = $('goc2').checked = false; goState();
+  showGo(true);
+  try{ navigator.clipboard.writeText(me.code).catch(() => {}); }catch(e){}
+  $('gostep').scrollIntoView({block: 'nearest'});
+}
+function goState(){
+  const ready = $('goc1').checked && $('goc2').checked, a = $('golink');
+  a.classList.toggle('disabled', !ready); a.setAttribute('aria-disabled', String(!ready));
+  a.href = ready ? FONZIP_URL : '#';
+}
+$('goc1').onchange = $('goc2').onchange = goState;
+$('goback').onclick = () => showGo(false);
+$('gocopy').onclick = () => copyCode($('gocopy'));
+$('golink').addEventListener('click', ev => { if($('golink').classList.contains('disabled')) ev.preventDefault(); else toast(t('go_toast', {code: me.code}), 'ok'); });
 function closePlans(){ $('plans').classList.add('hidden'); }
 
 // ---------------------------------------------------------------- account panel
 $('dsave').onclick = async () => {
   try{
     const r = await call('link_donation_email', {p_email: $('demail').value});
-    msg('dmsg', r.claimed ? `Linked, and ${r.claimed} waiting credits were added.` : 'Linked. Donations from this email now go to you.', true);
+    msg('dmsg', r.claimed ? t('linked_n', {n: r.claimed}) : t('linked'), true);
     refreshMe();
   }catch(e){ msg('dmsg', errText(e)); }
 };
@@ -691,14 +918,14 @@ const rect = (a, b) => ({x0: Math.min(a[0], b[0]), y0: Math.min(a[1], b[1]), x1:
 function setMode(m){
   mode = m; sel = null; drag = null;
   $('wrap').classList.toggle('picking', m !== 'paint');
-  $('rep').textContent = m === 'report' ? 'Cancel report' : 'Report an area';
-  $('selbtn').textContent = m === 'select' ? 'Cancel selection' : 'Select area';
+  $('rep').textContent = m === 'report' ? t('report_cancel') : t('report');
+  $('selbtn').textContent = m === 'select' ? t('select_cancel') : t('select');
   $('selbar').classList.add('hidden');
-  toast(m === 'report' ? 'Drag a box around the drawing you want to report.' : m === 'select' ? 'Drag a box over the area to moderate.' : '', 'sticky');
+  toast(m === 'report' ? t('report_drag') : m === 'select' ? t('select_drag') : '', 'sticky');
   if(m !== 'paint' && palOpen) closePalette();
   drawOverlay(); placeSelector();
 }
-$('rep').onclick = () => { if(!me) return openLogin('Sign in to report an area.'); setMode(mode === 'report' ? 'paint' : 'report'); };
+$('rep').onclick = () => { if(!me) return openLogin(t('si_report')); setMode(mode === 'report' ? 'paint' : 'report'); };
 $('selbtn').onclick = () => setMode(mode === 'select' ? 'paint' : 'select');
 $('cancel1').onclick = $('cancel2').onclick = () => setMode('paint');
 $('cv').addEventListener('pointerdown', ev => {
@@ -710,7 +937,7 @@ $('cv').addEventListener('pointerdown', ev => {
 $('cv').addEventListener('pointermove', ev => { if(drag){ sel = rect(drag, xy(ev)); drawOverlay(); } });
 function endDrag(){
   if(!drag) return; drag = null;
-  $('seltxt').textContent = `Selected ${areaTxt(sel)} (${sel.x1 - sel.x0 + 1}×${sel.y1 - sel.y0 + 1})`;
+  $('seltxt').textContent = t('selected', {area: areaTxt(sel), w: sel.x1 - sel.x0 + 1, h: sel.y1 - sel.y0 + 1});
   $('selrep').classList.toggle('hidden', mode !== 'report');
   $('seladm').classList.toggle('hidden', mode !== 'select');
   $('selbar').classList.remove('hidden');
@@ -724,8 +951,8 @@ $('send').onclick = async () => {
   setMode('paint');
   try{
     const res = await call('report_area', {ax0: r.x0, ay0: r.y0, ax1: r.x1, ay1: r.y1, reason});
-    if(res.already) return msg('rmsg', 'You already reported this area.', true);
-    msg('rmsg', res.hidden ? 'Reported. This area is now hidden until an admin checks it.' : `Reported (${res.reports} of ${HIDE_AT}). Admins can see it, and it hides after ${HIDE_AT} different people report it.`, true);
+    if(res.already) return msg('rmsg', t('rep_already'), true);
+    msg('rmsg', res.hidden ? t('rep_hidden') : t('rep_n', {n: res.reports, max: HIDE_AT}), true);
     if(res.hidden) loadCanvas();
   }catch(e){ msg('rmsg', errText(e)); }
 };
@@ -773,12 +1000,19 @@ function renderAdmin(){
   const um = $('unmatched'); um.innerHTML = '';
   if(!d.unmatched.length) li(um, l => { l.className = 'small'; l.textContent = 'None.'; });
   d.unmatched.forEach(x => li(um, l => {
-    l.append(`${x.amount} TL · "${x.message || ''}"${x.email ? ' · ' + x.email : ''}`);
+    const head = document.createElement('div');
+    head.textContent = `${x.id} · ${x.amount == null ? 'amount hidden' : x.amount + ' TL'} · "${x.message || 'no message'}"` + (x.user ? ' · code belongs to ' + x.user : ' · no code found');
+    l.append(head);
     const row = document.createElement('div'); row.className = 'row';
-    const inp = document.createElement('input'); inp.type = 'email'; inp.placeholder = 'give to (school email)'; inp.style.flex = '1 1 160px';
-    row.append(inp); btnIn(row, 'Give', () => adminDo('admin_assign_donation', {p_id: x.id, p_email: inp.value}, 'Credits given.'));
+    const inp = document.createElement('input'); inp.type = 'email'; inp.placeholder = x.user ? 'or give to someone else' : 'give to (school email)'; inp.style.flex = '2 1 160px';
+    const amt = document.createElement('input'); amt.type = 'number'; amt.min = '1'; amt.placeholder = 'TL'; amt.style.flex = '1 1 70px';
+    if(x.amount != null) amt.value = x.amount;
+    row.append(inp, amt);
+    btnIn(row, 'Give credits', () => adminDo('admin_resolve_donation', {p_id: x.id, p_email: inp.value, p_amount: amt.value ? Number(amt.value) : null}, n => `Done: ${n} credits given.`));
     l.append(row);
   }));
+  const fz = d.fonzip;
+  $('fzstate').textContent = fz ? `Fonzip checker: last ran ${new Date(fz.last_run).toLocaleString([], {day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'})} · ${fz.last_count} donations, ${fz.last_total} TL on the page · ${fz.last_note || ''}` : 'Fonzip checker has not run yet (see the setup guide, step 7).';
   // refused sign-ins
   const rf = $('refused'); rf.innerHTML = '';
   const refused = d.users.filter(u => !u.allowed);
@@ -798,12 +1032,14 @@ function renderAdmin(){
 const bemail = () => $('bemail').value.trim();
 $('ban').onclick = () => adminDo('admin_set_ban', {p_email: bemail(), p_banned: true}, 'Banned.');
 $('unban').onclick = () => adminDo('admin_set_ban', {p_email: bemail(), p_banned: false}, 'Unbanned.');
+$('mkadmin').onclick = () => adminDo('admin_set_admin', {p_email: bemail(), p_on: true}, 'Now an admin. They see the Admin tab next time they load the site.');
+$('rmadmin').onclick = () => adminDo('admin_set_admin', {p_email: bemail(), p_on: false}, 'Admin rights removed.').then(() => { if(me && bemail().toLowerCase() === me.email) location.reload(); });
 $('rev').onclick = () => adminDo('admin_revert_user', {p_email: bemail()}, n => `Reverted ${n} pixels. What was underneath is back.`);
 $('scan').onclick = () => adminDo('admin_burst_check', {}, n => `Burst check: ${n} new flag${n === 1 ? '' : 's'}.`);
 $('wh').onclick = async () => {
   try{
     const r = await call('admin_simulate_donation', {p_amount: Number($('wamt').value), p_message: $('wemail').value});
-    msg('wmsg', {ok: 'Credited.', unmatched: 'No code or known email: added to Unmatched donations.', bad_amount: 'Enter an amount.'}[r] || r, r === 'ok');
+    msg('wmsg', {ok: 'Credited.', unmatched: 'No code found: added to Donations to check.', bad_amount: 'Enter an amount.'}[r] || r, r === 'ok');
     refreshAdmin(); refreshMe(); loadCanvas();
   }catch(e){ msg('wmsg', errText(e)); }
 };
@@ -817,7 +1053,7 @@ $('arefresh').onclick = () => refreshAdmin();
 
 // ---------------------------------------------------------------- sign in / out
 $('gbtn').addEventListener('click', async () => {
-  if(!sb) return msg('lmsg', 'The site is not connected to its database yet (see the setup guide).');
+  if(!sb) return msg('lmsg', t('not_connected'));
   const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {
     redirectTo: location.origin + location.pathname,
     queryParams: {hd: '*', prompt: 'select_account'},   // hd=* asks Google to offer school/work accounts
@@ -839,7 +1075,7 @@ document.addEventListener('keydown', ev => { if(ev.key === 'Escape') closeLogin(
 // views: #admin for club admins, everything else is the normal page
 function route(){
   const admin = isAdminMe();
-  if(want === 'admin' && !me && sb && !authPending) openLogin('Sign in as a club admin to open the admin page.');
+  if(want === 'admin' && !me && sb && !authPending) openLogin(t('si_admin'));
   view = (want === 'admin' && admin) ? 'admin' : 'user';
   $('nav').classList.toggle('hidden', !admin);
   $('abar').classList.toggle('hidden', view !== 'admin');
@@ -862,7 +1098,7 @@ let authPending = /access_token|code=/.test(location.hash + location.search);
 (function(){
   const p = new URLSearchParams((location.hash || '').replace(/^#/, '') + '&' + location.search.replace(/^\?/, ''));
   const err = p.get('error_description');
-  if(err){ setTimeout(() => openLogin(`Sign-in didn't work: ${err}`), 0); try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+  if(err){ setTimeout(() => openLogin(t('si_failed', {err})), 0); try{ history.replaceState(null, '', location.pathname); }catch(e){} }
 })();
 
 // ---- stage: camera model borrowed from rplace.live.
@@ -883,7 +1119,7 @@ function setLock(v){
   $('stage').classList.toggle('locked', v);
   if(v) lockSel = Math.floor(cy) * W + Math.floor(cx);
   else if(lockSel >= 0){ const i = lockSel; lockSel = -1; glideTo(i % W + .5, Math.floor(i / W) + .5); }
-  toast(v ? 'View locked. Dragging and zooming are off; click pixels to select them.' : 'View unlocked.', 'ok');
+  toast(v ? t('locked') : t('unlocked'), 'ok');
   placeSelector();
 }
 function apply(){
@@ -1000,6 +1236,7 @@ if(!configured){
   b.textContent = 'Setup needed: paste your Supabase URL and key at the top of the script in index.html (see the setup guide).';
   document.body.append(b);
 }
+applyLang();
 route();
 layout();
 if(sb){
